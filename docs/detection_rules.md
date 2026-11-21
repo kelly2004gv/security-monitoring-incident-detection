@@ -2,7 +2,7 @@
 
 ## RULE-001: Repeated Failed Logins from One IP
 
-**Severity:** Medium
+**Severity:** High
 
 **Description:** Detects five or more failed login attempts from the same source IP within ten minutes.
 
@@ -16,7 +16,7 @@
 
 ## RULE-002: Repeated Failed Logins Against One Account
 
-**Severity:** Medium
+**Severity:** High
 
 **Description:** Detects five or more failed login attempts against the same username within ten minutes.
 
@@ -30,7 +30,7 @@
 
 ## RULE-003: Successful Login After Repeated Failures
 
-**Severity:** High
+**Severity:** Critical
 
 **Description:** Detects a successful login after at least five failed attempts for the same username and source IP within 30 minutes.
 
