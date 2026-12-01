@@ -1,73 +1,218 @@
-
-# Security Monitoring and Incident Detection
+# Security Monitoring & Incident Detection with Python
 
 ## Project Overview
 
-This project is a Python-based security monitoring tool designed to analyze authentication logs and identify potentially suspicious login activity.
+Organizations generate large amounts of authentication logs whenever users attempt to access their systems. Manually reviewing these records can be time-consuming. This project demonstrates how Python can automate the analysis of authentication logs and identify patterns that may indicate brute-force attacks or suspicious account access.
 
-The goal is to demonstrate fundamental cybersecurity skills, including security log analysis, threat detection, Python programming, and incident investigation.
+Security Monitoring & Incident Detection is a Python-based cybersecurity portfolio project that analyzes authentication logs to identify potentially suspicious login activity.
+
+The tool processes structured CSV authentication records, applies predefined detection rules, and generates security alerts and incident investigation reports.
+
+This project demonstrates how Python can be used to automate basic security log analysis and support the identification and investigation of suspicious authentication patterns.
 
 ## Project Objectives
 
 - Analyze authentication logs using Python.
-- Identify repeated failed login attempts.
-- Detect potentially suspicious successful logins following repeated failures.
-- Analyze usernames and source IP addresses.
-- Generate security alerts and investigation reports.
-- Practice documenting cybersecurity findings.
+- Identify repeated failed login attempts from a single source IP address.
+- Detect repeated failed login attempts targeting individual user accounts.
+- Identify successful logins following multiple failed authentication attempts.
+- Validate and analyze usernames, timestamps, and IP addresses.
+- Generate structured security alerts in JSON format.
+- Produce readable incident investigation reports.
+- Practice cybersecurity documentation, testing, and incident analysis.
 
-## Technologies Used
+## Project Architecture
 
-- Python 3
-- Linux / Ubuntu
-- Git and GitHub
-- CSV and JSON
-- Visual Studio Code
+The project follows a simple security monitoring workflow:
+
+```text
+CSV Authentication Logs
+          |
+          v
+    Python Log Parser
+          |
+          v
+    Data Validation
+          |
+          v
+    Detection Rules
+          |
+          v
+    Security Alerts
+          |
+          v
+  Incident Investigation
+        Report
+```
+
+### How It Works
+
+1. **Log Collection:** The program reads synthetic authentication events from a CSV file.
+2. **Log Processing:** Python processes the records and extracts relevant information, including timestamps, usernames, source IP addresses, and authentication results.
+3. **Detection:** Predefined rules identify potentially suspicious login patterns.
+4. **Alert Generation:** Detected patterns are recorded as structured security alerts in JSON format.
+5. **Incident Investigation:** A readable report provides information to support further analysis and investigation.
 
 ## Detection Rules
 
-| Rule | Description |
-|---|---|
-| RULE-001 | Detects repeated failed login attempts from one IP address. |
-| RULE-002 | Detects repeated failed login attempts against one username. |
-| RULE-003 | Detects a successful login after repeated failed attempts. |
+The project implements three authentication monitoring rules.
 
-## Project Structure
+| Rule | Detection Description | Threshold |
+|---|---|---|
+| RULE-001 | Repeated failed login attempts from the same source IP address. | 5 or more failures within 10 minutes. |
+| RULE-002 | Repeated failed login attempts against the same username. | 5 or more failures within 10 minutes. |
+| RULE-003 | Successful login following repeated failures from the same source IP against the same account. | At least 5 failures followed by a success within 30 minutes. |
 
-- `data/` — Authentication log dataset.
-- `src/` — Python log analysis program.
-- `tests/` — Automated tests.
-- `reports/` — Generated alerts and investigation reports.
-- `docs/` — Detection rules, investigation notes, and glossary.
-- `screenshots/` — Evidence of project execution.
+These rules are designed to identify patterns that may indicate brute-force attempts or potentially compromised accounts.
 
-## How to Run
+An alert does not automatically confirm malicious activity. Additional investigation is necessary to determine whether the behavior is legitimate or malicious.
 
-1. Clone this repository.
-2. Open the project directory in a terminal.
-3. Run:
+## Technologies Used
+
+- **Python 3** – Log processing, analysis, and detection logic.
+- **CSV Module** – Reading structured authentication logs.
+- **JSON Module** – Generating structured security alerts.
+- **IP Address Validation** – Analyzing and validating source IP addresses.
+- **Date and Time Processing** – Evaluating authentication events within detection time windows.
+- **Linux / Ubuntu** – Linux environment and system administration practice.
+- **Visual Studio Code** – Development environment.
+- **Git and GitHub** – Version control and project documentation.
+
+## Linux Fundamentals (Ubuntu)
+
+As part of this project, I studied Linux authentication logs and practiced fundamental Linux commands in an Ubuntu environment.
+
+The Linux portion of the project focused on:
+
+Navigating the Linux file system using commands such as pwd, ls, and cd.
+
+Managing files and directories using commands such as mkdir, touch, and cat.
+
+Understanding Linux authentication logs and their role in security monitoring.
+
+Exploring SSH authentication events and recognizing successful and failed login attempts.
+
+Using terminal commands to inspect log files and identify relevant authentication activity.
+
+Documenting how Linux authentication logs can support cybersecurity investigations.
+
+Note: The Linux log analysis exercises were performed for educational purposes. The Python program analyzes the project's CSV dataset rather than directly collecting live Ubuntu system logs.
+
+
+### Directory Description
+
+- `data/` – Contains synthetic authentication log datasets.
+- `src/` – Contains the Python log analysis program.
+- `tests/` – Contains automated test cases.
+- `reports/` – Stores generated security alerts and incident reports.
+- `docs/` – Contains technical documentation and detection rule explanations.
+- `screenshots/` – Contains screenshots demonstrating project functionality.
+- `README.md` – Provides project documentation and instructions.
+
+## Installation and Setup
+
+### Prerequisites
+
+- Python 3.11 or newer.
+- Git.
+- Visual Studio Code (recommended).
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/kelly2004gv/security-monitoring-incident-detection.git
+```
+
+### 2. Navigate to the Project Directory
+
+```bash
+cd security-monitoring-incident-detection
+```
+
+### 3. Verify Python Installation
+
+```bash
+python --version
+```
+
+### 4. Run the Program
 
 ```bash
 python src/log_analyzer.py
 ```
 
-## Run Automated Tests
+The program processes the authentication log dataset and generates security analysis output in the reports directory.
+
+## Automated Testing
+
+The project includes a test directory for verifying program functionality and detection behavior.
+
+To run the automated tests:
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
+Testing scenarios include:
+
+- Normal authentication activity.
+- Repeated failed login attempts.
+- Successful login following repeated failures.
+- Missing or malformed authentication fields.
+- Invalid timestamps.
+- Out-of-order authentication events.
+- Detection accuracy and false-positive considerations.
+
+## Sample Output
+
+The program generates security analysis results and investigation documentation.
+
+**1. Security Alerts — `alerts.json`**
+
+Structured JSON output containing information about detected suspicious authentication patterns.
+
+**2. Incident Investigation Report — `incident_report.txt`**
+
+A readable report containing relevant alert information and investigation findings.
+
+Example of a simplified security alert:
+
+```json
+{
+  "alert_id": "ALERT-001",
+  "rule": "RULE-001",
+  "severity": "High",
+  "description": "Repeated failed login attempts from one IP",
+  "username": "employee1",
+  "source_ip": "192.0.2.10",
+  "failed_attempts": 5
+}
+```
+
+This is an illustrative example of the alert structure, not a claim that this exact record was generated by the program.
+
 ## Cybersecurity Skills Demonstrated
 
-- Security log analysis
-- Authentication monitoring
-- Brute-force detection concepts
-- IP address analysis
-- Python scripting
-- Automated testing
-- Incident investigation
-- Technical documentation
+- Security log analysis and authentication monitoring.
+- Basic threat detection and brute-force attack identification.
+- IP address analysis and validation.
+- Python scripting and automation.
+- CSV and JSON data processing.
+- Detection rule development.
+- Security alert analysis and incident investigation.
+- Linux fundamentals.
+- Software testing and troubleshooting.
+- Technical documentation.
+- Git version control and GitHub project management.
+
 
 ## Disclaimer
 
-This project uses simulated authentication logs for educational purposes. Detection results are intended for learning and demonstration, not as a production security monitoring system.
+This project uses synthetic authentication logs for educational and portfolio purposes. The detection rules are simplified examples and are not intended to replace professional security monitoring systems or enterprise incident response processes.
+
+
+---
+
+**Author:** Kelly
+
+**Project:** Security Monitoring & Incident Detection with Python
